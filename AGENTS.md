@@ -34,10 +34,11 @@
 
 - If the project already has tests, add or update relevant tests for changed behavior using the existing setup. Add regression tests for bug fixes when practical. Do not introduce new test frameworks or test categories unless requested.
 - If the project has no tests, do not create tests or set up testing infrastructure unless I explicitly request it.
-- Run relevant existing checks, such as tests, lint, typecheck, or build. Report what was verified and any checks that could not be run. If the project has no tests, mention that briefly.
+- Run relevant existing checks, such as tests, lint, typecheck, or build. Report what was verified and any checks that could not be run.
 - Do not perform git commit or git push. Leave review and commits to me.
 - Suggest commit messages only when asked. Use Conventional Commits with a subject under 72 characters.
 - Complete appropriate validation before deployment. Ask before deploying unless I have already explicitly authorized it.
+- Do not create one-off verification scripts or run automated UI checks solely to validate a change unless I request them or they are necessary to investigate a failure. For UI behavior and verification that depends on a user-controlled environment or manual interaction, provide numbered Markdown steps with expected results, and clearly distinguish those steps from checks you actually ran.
 
 ## Documentation
 

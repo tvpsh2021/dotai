@@ -31,7 +31,7 @@ to load this file using its native mechanism, keeping rules consistent across to
 
 Reads `~/.codex/AGENTS.md` natively. No additional setup required.
 
-### Gemini CLI
+### Antigravity CLI
 
 A symlink points `~/.gemini/AGENTS.md` to the source file:
 
@@ -68,7 +68,7 @@ git clone https://github.com/tvpsh2021/dotai.git ~/repos/dotai
 # AGENTS.md
 cp ~/repos/dotai/AGENTS.md ~/.codex/AGENTS.md
 
-# Gemini symlink
+# Antigravity CLI symlink
 ln -s ~/.codex/AGENTS.md ~/.gemini/AGENTS.md
 
 # Cursor
