@@ -23,6 +23,9 @@ to load this file using its native mechanism, keeping rules consistent across to
 
 ~/.claude/
   CLAUDE.md                         # references AGENTS.md via @import
+  settings.json                     # registers the SessionEnd hook
+  hooks/
+    obsidian-session-log.py         # optional: logs sessions to Obsidian
 ```
 
 ## Supported Tools
@@ -60,6 +63,51 @@ Add the following line to `~/.claude/CLAUDE.md`:
 @~/.codex/AGENTS.md
 ```
 
+#### Obsidian session log (optional)
+
+A `SessionEnd` hook writes one note per Claude Code session to an Obsidian vault,
+at `<vault>/<folder>/<project>/<yyyymmdd>-<session_id>.md`. The note includes a
+`claude --resume` command for picking the session back up. On later runs the hook
+updates only the frontmatter keys it manages and keeps any keys or body text you
+added. It also creates a `sessions.base` file in the notes folder if one does not
+already exist. Sessions that ended without a prompt are skipped. Requires `python3`.
+
+Copy the script:
+
+```bash
+mkdir -p ~/.claude/hooks
+cp .claude/hooks/obsidian-session-log.py ~/.claude/hooks/
+```
+
+Edit the constants at the top of `~/.claude/hooks/obsidian-session-log.py` to
+match your vault:
+
+- `OBSIDIAN_VAULT_PATH`: path to the Obsidian vault (default
+  `~/Documents/Obsidian Vault`)
+- `NOTES_FOLDER`: folder inside the vault that holds session notes (default
+  `claude-maintained`)
+
+Register the hook in `~/.claude/settings.json`, merging into any existing `hooks`
+block:
+
+```json
+{
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/obsidian-session-log.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 ## Setup (all at once)
 
 ```bash
@@ -80,4 +128,9 @@ chmod +x ~/.cursor/hooks/load-agents-rules.sh
 
 # Claude Code — add this line to ~/.claude/CLAUDE.md
 echo '@~/.codex/AGENTS.md' >> ~/.claude/CLAUDE.md
+
+# Claude Code Obsidian session log (optional; then edit the vault constants in
+# the script and register the hook in ~/.claude/settings.json as shown above)
+mkdir -p ~/.claude/hooks
+cp ~/repos/dotai/.claude/hooks/obsidian-session-log.py ~/.claude/hooks/
 ```
