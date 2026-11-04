@@ -43,11 +43,12 @@ ln -s ~/.codex/AGENTS.md ~/.gemini/AGENTS.md
 
 Uses a session hook to inject the file as additional context on session start.
 
-Copy `cursor/hooks.json` to `~/.cursor/hooks.json` and `cursor/hooks/` to `~/.cursor/hooks/`:
+Copy `.cursor/hooks.json` to `~/.cursor/hooks.json` and `.cursor/hooks/` to `~/.cursor/hooks/`:
 
 ```bash
-cp cursor/hooks.json ~/.cursor/hooks.json
-cp -r cursor/hooks ~/.cursor/hooks
+cp .cursor/hooks.json ~/.cursor/hooks.json
+mkdir -p ~/.cursor/hooks
+cp -r .cursor/hooks/. ~/.cursor/hooks/
 chmod +x ~/.cursor/hooks/load-agents-rules.sh
 ```
 
@@ -56,7 +57,7 @@ chmod +x ~/.cursor/hooks/load-agents-rules.sh
 Add the following line to `~/.claude/CLAUDE.md`:
 
 ```
-@/Users/your-username/.codex/AGENTS.md
+@~/.codex/AGENTS.md
 ```
 
 ## Setup (all at once)
@@ -72,10 +73,11 @@ cp ~/repos/dotai/AGENTS.md ~/.codex/AGENTS.md
 ln -s ~/.codex/AGENTS.md ~/.gemini/AGENTS.md
 
 # Cursor
-cp ~/repos/dotai/cursor/hooks.json ~/.cursor/hooks.json
-cp -r ~/repos/dotai/cursor/hooks ~/.cursor/hooks
+cp ~/repos/dotai/.cursor/hooks.json ~/.cursor/hooks.json
+mkdir -p ~/.cursor/hooks
+cp -r ~/repos/dotai/.cursor/hooks/. ~/.cursor/hooks/
 chmod +x ~/.cursor/hooks/load-agents-rules.sh
 
 # Claude Code — add this line to ~/.claude/CLAUDE.md
-echo "@$HOME/.codex/AGENTS.md" >> ~/.claude/CLAUDE.md
+echo '@~/.codex/AGENTS.md' >> ~/.claude/CLAUDE.md
 ```
