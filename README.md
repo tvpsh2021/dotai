@@ -21,8 +21,13 @@ to load this file using its native mechanism, keeping rules consistent across to
   hooks/
     load-agents-rules.sh
 
+~/.codex/skills/
+  notion-task-tracking/SKILL.md     # Notion task tracking rules
+
 ~/.claude/
   CLAUDE.md                         # references AGENTS.md via @import
+  skills/
+    notion-task-tracking -> ~/.codex/skills/notion-task-tracking  # symlink
   settings.json                     # registers the SessionEnd hook
   hooks/
     obsidian-session-log.py         # optional: logs sessions to Obsidian
@@ -108,6 +113,21 @@ block:
 }
 ```
 
+## Skills
+
+Shared skills live in `skills/`. Codex reads them from `~/.codex/skills/`, and
+Claude Code reads them through a symlink in `~/.claude/skills/`.
+
+- `notion-task-tracking`: how to keep a project's Notion Tasks database in sync
+  with the code. A project opts in by listing its Notion IDs in its own
+  AGENTS.md.
+
+```bash
+mkdir -p ~/.codex/skills ~/.claude/skills
+cp -R skills/notion-task-tracking ~/.codex/skills/
+ln -s ~/.codex/skills/notion-task-tracking ~/.claude/skills/notion-task-tracking
+```
+
 ## Setup (all at once)
 
 ```bash
@@ -116,6 +136,11 @@ git clone https://github.com/tvpsh2021/dotai.git ~/repos/dotai
 
 # AGENTS.md
 cp ~/repos/dotai/AGENTS.md ~/.codex/AGENTS.md
+
+# Skills
+mkdir -p ~/.codex/skills ~/.claude/skills
+cp -R ~/repos/dotai/skills/notion-task-tracking ~/.codex/skills/
+ln -s ~/.codex/skills/notion-task-tracking ~/.claude/skills/notion-task-tracking
 
 # Antigravity CLI symlink
 ln -s ~/.codex/AGENTS.md ~/.gemini/AGENTS.md

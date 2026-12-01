@@ -45,3 +45,7 @@
 - Update documentation when changes affect setup, configuration, public behavior, API contracts, or operational workflows.
 - Keep README.md focused on overview and getting started.
 - Follow the existing documentation structure. Otherwise, put detailed technical and operational documentation under docs/, and design or UX guidance under design/.
+
+## Project Management in Notion
+
+When a project's AGENTS.md lists Notion IDs, the project is tracked in Notion. Use the `notion-task-tracking` skill before starting implementation work there and whenever you update its tasks.
