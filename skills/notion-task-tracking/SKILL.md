@@ -40,7 +40,7 @@ Create tasks from the data source's `default_page_template`. Keep its sections i
 - `Acceptance criteria`: 2 to 5 criteria; the task is done when all of them hold. Propose them when creating the task and confirm them with me.
 - `Action items`: implementation steps as a to-do list. No backlog items and no verification steps.
 - `Verification`: verification steps with expected results as a to-do list. You write them and check off the ones you verified yourself; steps that need manual verification are checked off by me, or by you once I report them as verified.
-- `Commits`: one line per commit, formatted as ``- `<short hash>` <one-line summary>``. Skip pure docs or design-sync commits.
+- `Commits`: one line per commit, formatted as ``- `<short hash>` <one-line summary>``.
 
 Tasks created with an older layout keep it until they are reorganized.
 
