@@ -45,6 +45,7 @@
 - Update documentation when changes affect setup, configuration, public behavior, API contracts, or operational workflows.
 - Keep README.md focused on overview and getting started.
 - Follow the existing documentation structure. Otherwise, put detailed technical and operational documentation under docs/, and design or UX guidance under design/.
+- Include a Glossary section in documentation that defines the proper nouns, domain terms, and acronyms it uses. If the project already has a shared glossary, update and link to it instead of duplicating definitions.
 
 ## Project Management in Notion
 
